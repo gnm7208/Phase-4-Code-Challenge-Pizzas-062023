@@ -67,9 +67,7 @@ class RestaurantPizzas(Resource):
             db.session.add(restaurant_pizza)
             db.session.commit()
             return restaurant_pizza.to_dict(), 201
-        except ValueError as e:
-            return {'errors': [str(e)]}, 400
-        except Exception as e:
+        except (ValueError, Exception) as e:
             return {'errors': ['validation errors']}, 400
 
 
