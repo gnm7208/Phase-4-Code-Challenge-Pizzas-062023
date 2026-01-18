@@ -27,5 +27,14 @@ def index():
     return '<h1>Code challenge</h1>'
 
 
+class Restaurants(Resource):
+    def get(self):
+        restaurants = Restaurant.query.all()
+        return [restaurant.to_dict(only=('id', 'name', 'address')) for restaurant in restaurants]
+
+
+api.add_resource(Restaurants, '/restaurants')
+
+
 if __name__ == '__main__':
     app.run(port=5555, debug=True)
