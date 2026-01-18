@@ -36,13 +36,16 @@ class Restaurants(Resource):
 
 
 class RestaurantById(Resource):
+    """Resource for handling individual restaurant operations."""
     def get(self, id):
+        """Get a restaurant by ID."""
         restaurant = Restaurant.query.filter_by(id=id).first()
         if not restaurant:
             return {'error': 'Restaurant not found'}, 404
         return restaurant.to_dict()
     
     def delete(self, id):
+        """Delete a restaurant by ID."""
         restaurant = Restaurant.query.filter_by(id=id).first()
         if not restaurant:
             return {'error': 'Restaurant not found'}, 404
