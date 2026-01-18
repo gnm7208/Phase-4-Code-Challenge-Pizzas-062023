@@ -12,6 +12,7 @@ db = SQLAlchemy(metadata=metadata)
 
 
 class Restaurant(db.Model, SerializerMixin):
+    """Restaurant model representing pizza restaurants."""
     __tablename__ = 'restaurants'
 
     id = db.Column(db.Integer, primary_key=True)
