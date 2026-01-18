@@ -63,7 +63,9 @@ class Pizzas(Resource):
 
 
 class RestaurantPizzas(Resource):
+    """Resource for handling restaurant-pizza relationship operations."""
     def post(self):
+        """Create a new restaurant-pizza relationship."""
         data = request.get_json()
         try:
             restaurant_pizza = RestaurantPizza(
