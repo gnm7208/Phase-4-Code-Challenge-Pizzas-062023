@@ -49,7 +49,13 @@ class RestaurantById(Resource):
         return '', 204
 
 
-api.add_resource(RestaurantById, '/restaurants/<int:id>')
+class Pizzas(Resource):
+    def get(self):
+        pizzas = Pizza.query.all()
+        return [pizza.to_dict(only=('id', 'name', 'ingredients')) for pizza in pizzas]
+
+
+api.add_resource(Pizzas, '/pizzas')
 
 
 if __name__ == '__main__':
