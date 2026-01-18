@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+"""Flask Pizza Restaurant API application."""
 
 from models import db, Restaurant, RestaurantPizza, Pizza
 from flask_migrate import Migrate
