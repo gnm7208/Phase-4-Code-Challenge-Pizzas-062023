@@ -28,7 +28,9 @@ def index():
 
 
 class Restaurants(Resource):
+    """Resource for handling restaurant collection operations."""
     def get(self):
+        """Get all restaurants."""
         restaurants = Restaurant.query.all()
         return [restaurant.to_dict(only=('id', 'name', 'address')) for restaurant in restaurants]
 
