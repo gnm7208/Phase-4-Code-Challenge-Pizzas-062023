@@ -55,7 +55,9 @@ class RestaurantById(Resource):
 
 
 class Pizzas(Resource):
+    """Resource for handling pizza collection operations."""
     def get(self):
+        """Get all pizzas."""
         pizzas = Pizza.query.all()
         return [pizza.to_dict(only=('id', 'name', 'ingredients')) for pizza in pizzas]
 
