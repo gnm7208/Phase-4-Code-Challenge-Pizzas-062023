@@ -33,7 +33,23 @@ class Restaurants(Resource):
         return [restaurant.to_dict(only=('id', 'name', 'address')) for restaurant in restaurants]
 
 
-api.add_resource(Restaurants, '/restaurants')
+class RestaurantById(Resource):
+    def get(self, id):
+        restaurant = Restaurant.query.filter_by(id=id).first()
+        if not restaurant:
+            return {'error': 'Restaurant not found'}, 404
+        return restaurant.to_dict()
+    
+    def delete(self, id):
+        restaurant = Restaurant.query.filter_by(id=id).first()
+        if not restaurant:
+            return {'error': 'Restaurant not found'}, 404
+        db.session.delete(restaurant)
+        db.session.commit()
+        return '', 204
+
+
+api.add_resource(RestaurantById, '/restaurants/<int:id>')
 
 
 if __name__ == '__main__':
