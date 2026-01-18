@@ -50,6 +50,7 @@ class Pizza(db.Model, SerializerMixin):
 
 
 class RestaurantPizza(db.Model, SerializerMixin):
+    """Junction table for Restaurant-Pizza many-to-many relationship."""
     __tablename__ = 'restaurant_pizzas'
 
     id = db.Column(db.Integer, primary_key=True)
