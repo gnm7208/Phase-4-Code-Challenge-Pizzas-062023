@@ -55,7 +55,25 @@ class Pizzas(Resource):
         return [pizza.to_dict(only=('id', 'name', 'ingredients')) for pizza in pizzas]
 
 
-api.add_resource(Pizzas, '/pizzas')
+class RestaurantPizzas(Resource):
+    def post(self):
+        data = request.get_json()
+        try:
+            restaurant_pizza = RestaurantPizza(
+                price=data['price'],
+                pizza_id=data['pizza_id'],
+                restaurant_id=data['restaurant_id']
+            )
+            db.session.add(restaurant_pizza)
+            db.session.commit()
+            return restaurant_pizza.to_dict(), 201
+        except ValueError as e:
+            return {'errors': [str(e)]}, 400
+        except Exception as e:
+            return {'errors': ['validation errors']}, 400
+
+
+api.add_resource(RestaurantPizzas, '/restaurant_pizzas')
 
 
 if __name__ == '__main__':
