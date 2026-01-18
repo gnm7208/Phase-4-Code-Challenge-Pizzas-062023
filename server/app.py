@@ -73,6 +73,9 @@ class RestaurantPizzas(Resource):
             return {'errors': ['validation errors']}, 400
 
 
+api.add_resource(Restaurants, '/restaurants')
+api.add_resource(RestaurantById, '/restaurants/<int:id>')
+api.add_resource(Pizzas, '/pizzas')
 api.add_resource(RestaurantPizzas, '/restaurant_pizzas')
 
 
