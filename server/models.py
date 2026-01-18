@@ -31,6 +31,7 @@ class Restaurant(db.Model, SerializerMixin):
 
 
 class Pizza(db.Model, SerializerMixin):
+    """Pizza model representing different pizza types."""
     __tablename__ = 'pizzas'
 
     id = db.Column(db.Integer, primary_key=True)
